@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventora - Live Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Eventora home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <strong>EVENTORA</strong>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#membership">Membership</a>
+      <a href="#community">Community</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" type="button" aria-label="Search" id="openSearch">⌕</button>
+      <button class="icon-button" type="button" aria-label="Notifications">♡</button>
+      <button class="profile-button" type="button" aria-label="Open profile">
+        <span class="profile-avatar">AM</span>
+        <span class="profile-copy"><small>Welcome</small><strong>Alex Morgan</strong></span>
+        <span class="chevron">⌄</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <span class="eyebrow">DISCOVER LIVE EXPERIENCES</span>
+        <h1>Book Your Favourite<br><em>Concerts &amp; Sports</em><br>Tickets</h1>
+        <p>Explore extraordinary live events, reserve your seats and make every moment count.</p>
+        <div class="hero-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="heroSearch" type="search" placeholder="Search events, artists or venues">
+          <button type="button" id="heroSearchButton">Explore Events</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="poster poster-back"><span></span></div>
+        <div class="poster poster-main">
+          <small>LIVE / 2027</small>
+          <strong>EVERY<br>MOMENT<br>COUNTS</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefit-strip" aria-label="Service benefits">
+      <span><i>◆</i> Concerts</span>
+      <span><i>✦</i> Festivals</span>
+      <span><i>●</i> Verified Tickets</span>
+      <span><i>◉</i> Best Seats</span>
+      <span><i>›</i> Instant Booking</span>
+      <span><i>+</i> Limited Offers</span>
+    </section>
+
+    <div class="dashboard-shell">
+      <section class="category-section" aria-label="Event categories">
+        <button class="category-card concert" type="button" data-category="Concert">
+          <span class="category-index">01</span>
+          <span class="category-icon">♫</span>
+          <span><strong>Concerts</strong><small>Live music experiences</small></span>
+        </button>
+        <button class="category-card sports" type="button" data-category="Sports">
+          <span class="category-index">02</span>
+          <span class="category-icon">◉</span>
+          <span><strong>Sports</strong><small>Feel every game live</small></span>
+        </button>
+        <button class="category-card festival" type="button" data-category="Festival">
+          <span class="category-index">03</span>
+          <span class="category-icon">✦</span>
+          <span><strong>Festivals</strong><small>Celebrate together</small></span>
+        </button>
+      </section>
+
+      <section class="events-layout" id="events">
+        <div class="events-main">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow dark">DISCOVER</span>
+              <h2>Top Events</h2>
+            </div>
+            <button class="view-all" type="button" id="viewAll">View all <span>→</span></button>
+          </div>
+
+          <div class="filters" id="filters">
+            <label class="filter-search">
+              <span>⌕</span>
+              <input id="eventSearch" type="search" placeholder="Search events">
+            </label>
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="All">All categories</option>
+              <option value="Concert">Concerts</option>
+              <option value="Sports">Sports</option>
+              <option value="Festival">Festivals</option>
+              <option value="Conference">Conferences</option>
+            </select>
+            <select id="cityFilter" aria-label="Filter by city">
+              <option value="All">All cities</option>
+            </select>
+            <select id="sortFilter" aria-label="Sort events">
+              <option value="soonest">Soonest</option>
+              <option value="price-low">Lowest price</option>
+              <option value="price-high">Highest price</option>
+            </select>
+          </div>
+
+          <div class="event-grid" id="eventGrid" aria-live="polite"></div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="panel-section">
+            <div class="panel-heading">
+              <div><small>CURATED FOR YOU</small><h3>Trending Now</h3></div>
+              <button type="button" aria-label="More trending events">•••</button>
+            </div>
+            <div id="trendingList"></div>
+          </section>
+
+          <section class="membership-card" id="membership">
+            <div class="membership-glow"></div>
+            <span class="member-badge">EVENTORA PLUS</span>
+            <h3>Become a Member</h3>
+            <p>Unlock early access, reserved seating and exclusive offers.</p>
+            <button type="button" id="membershipButton">Explore Membership</button>
+          </section>
+        </aside>
+      </section>
+
+      <section class="community-strip" id="community">
+        <div>
+          <span class="eyebrow dark">COMMUNITY</span>
+          <h2>Never miss a moment</h2>
+        </div>
+        <form id="newsletterForm">
+          <input type="email" required placeholder="Enter your email address">
+          <button type="submit">Join the community</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true">
+    <section class="event-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-body">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-footer">
+          <div><small>From</small><strong id="modalPrice"></strong></div>
+          <button type="button" id="modalAction">View tickets</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
